@@ -10,18 +10,19 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Layer Guard · File placement for AI coding agents</title>
+    <title>Layer Guard · MCP server and file placement hook for AI coding agents</title>
+    <meta name="robots" content="max-image-preview:large" />
     <meta name="page-type" content="software" />
     <meta name="site-kind" content="software" />
     <meta name="theme-color" content="#0a0d14" />
     <meta
       name="description"
-      content="Set folder rules for your coding agent. Layer Guard checks proposed file paths before a write and suggests a folder when a file is out of place."
+      content="Keep tests out of src/ in Claude Code and Codex CLI. Layer Guard’s MCP server suggests the right folder, and a pre-write hook can block misplaced files."
     />
-    <meta property="og:title" content="Layer Guard · Check the path before an AI agent writes a file" />
+    <meta property="og:title" content="Layer Guard · Keep AI-generated tests out of src/" />
     <meta
       property="og:description"
-      content="Try a test file in the wrong folder. See the correction and the pre-write check."
+      content="Try a file placement rule in the demo. See how an MCP server suggests tests/test_cart.py and a pre-write hook blocks src/test_cart.py."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://ztxtech.github.io/layer-guard/" />
@@ -31,7 +32,24 @@
     <meta property="og:image:height" content="1350" />
     <meta property="og:image:alt" content="Both tests pass. Only the project on the right keeps tests, scripts and notes out of src/." />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="canonical" href="https://ztxtech.github.io/layer-guard/" />
+    <noscript><link rel="canonical" href="https://ztxtech.github.io/layer-guard/" /></noscript>
+    <link rel="alternate" hreflang="en" href="https://ztxtech.github.io/layer-guard/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://ztxtech.github.io/layer-guard/?lang=zh-CN" />
+    <link rel="alternate" hreflang="x-default" href="https://ztxtech.github.io/layer-guard/" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "Layer Guard",
+        "description": "An MCP server, CLI and pre-write hook for checking where AI coding agents create files. TOML rules define allowed paths and preferred folders for tests, scripts and documentation.",
+        "url": "https://ztxtech.github.io/layer-guard/",
+        "codeRepository": "https://github.com/ztxtech/layer-guard",
+        "programmingLanguage": "Python",
+        "runtimePlatform": "Python 3.13+",
+        "license": "https://github.com/ztxtech/layer-guard/blob/main/LICENSE",
+        "image": "https://ztxtech.github.io/layer-guard/clean.webp"
+      }
+    </script>
     <link rel="icon" type="image/png" href="butterfly.png" />
     <link rel="stylesheet" href="iris.css" />
     <link rel="stylesheet" href="motion.css" />
@@ -197,7 +215,6 @@
         white-space: nowrap;
       }
       .nav nav a,
-      .nav button,
       footer a {
         font-size: 14px;
         line-height: 44px;
@@ -206,8 +223,7 @@
         transition: color 0.18s;
       }
       .nav a:hover,
-      footer a:hover,
-      .nav button:hover {
+      footer a:hover {
         color: var(--accent);
       }
       .languages {
@@ -218,18 +234,19 @@
         border-radius: var(--r-btn);
         background: #ffffff08;
       }
-      .languages button {
+      .nav .languages a {
+        text-align: center;
         height: 32px;
         padding: 0 12px;
         line-height: 32px;
         border-radius: inherit;
         font-weight: 550;
       }
-      .languages button[aria-pressed="true"] {
+      .languages a[aria-current="page"] {
         background: #b9e1ff;
         color: var(--p-action-ink);
       }
-      .nav nav a:last-child {
+      .nav nav > a:last-child {
         color: #fff;
         font-weight: 560;
       }
@@ -954,8 +971,7 @@
           font-size: 18px;
           gap: 8px;
         }
-        .nav nav a,
-        .nav button {
+        .nav nav a {
           font-size: 14px;
         }
         .logo img {
@@ -964,7 +980,7 @@
         .logo span {
           display: none;
         }
-        .languages button {
+        .nav .languages a {
           padding-inline: 8px;
         }
         .hero .wrap {
@@ -1087,7 +1103,7 @@
         }
       }
       @media (max-width: 440px) {
-        .nav nav a:last-child {
+        .nav nav > a:last-child {
           display: none;
         }
         .nav .wrap {
@@ -1138,8 +1154,8 @@
           <a href="#rules" data-zh="规则">Rules</a>
           <a href="#harness" data-zh="接入">Tools</a>
           <div class="languages" role="group" aria-label="Language">
-            <button type="button" lang="en" aria-pressed="true">English</button>
-            <button type="button" lang="zh-CN" aria-pressed="false">中文</button>
+            <a href="./" lang="en" hreflang="en" aria-current="page">English</a>
+            <a href="?lang=zh-CN" lang="zh-CN" hreflang="zh-CN">中文</a>
           </div>
           <a href="https://github.com/ztxtech/layer-guard">GitHub ↗</a>
         </nav>
@@ -1156,7 +1172,7 @@
             </h1>
             <p
               class="hero__lead"
-              data-zh="让 AI 写测试时，Layer Guard 会在文件创建前检查路径。按这里的规则，它会拦下 src/，建议改用 tests/。">Layer Guard checks where your coding agent wants to write. A rule can stop a test from landing in src/ and suggest tests/ instead.</p>
+              data-zh="Layer Guard 在 AI 编程助手创建文件前检查路径。按示例规则，MCP 服务会建议把测试放进 tests/，写入前钩子会拦下写到 src/ 的请求。">Layer Guard checks paths before AI coding agents create files. With the sample rule, the hook keeps tests out of src/ and the MCP server suggests tests/.</p>
             <div class="btn-row">
               <a class="btn primary" href="#problem" data-zh="试一次路径检查 ↓">Try a path ↓</a
               ><a class="btn" href="#flow" data-zh="观看两支短片">Watch the films</a>
@@ -1348,10 +1364,10 @@ preferred = <i>"tmp"</i></pre>
       </section>
       <section id="harness" class="light">
         <div class="wrap">
-          <h2 data-zh="哪些工具能拦住写入？">Which tools check the path?</h2>
+          <h2 data-zh="如何拦住写错目录的文件？">How do I block files in the wrong folder?</h2>
           <p
             class="intro"
-            data-zh="接入时需要两部分。MCP 检查声明的路径，编程工具必须执行写入前 Hook 返回的拒绝决定。">MCP checks the path your agent proposes. To keep a file out of the wrong folder, the tool running the agent must also respect the pre-write hook’s decision.</p>
+            data-zh="在 Claude Code 或 Codex CLI 中注册 Layer Guard 的 MCP 服务，启用写入前钩子（PreToolUse）。MCP 服务按 TOML 规则检查新文件路径，只有编程工具执行钩子的拒绝决定，才能拦住写入。">Register the Layer Guard MCP server and enable the PreToolUse hook in Claude Code or Codex CLI. The server checks new file paths against your TOML rules. The host must honor the hook’s decision to block a write.</p>
           <div class="list">
             <article>
               <h3>Claude Code · Codex</h3>
@@ -1452,6 +1468,8 @@ categories.test = { allowed = ["tests/**"], preferred = "tests" }'
       const englishTitle = document.title;
       const description = document.querySelector('meta[name="description"]');
       const englishDescription = description.content;
+      const canonical = document.createElement("link");
+      canonical.rel = "canonical";
       const preview = document.querySelector(".hero__window img");
       const englishAlt = preview.alt;
       const folders = document.querySelector(".folders");
@@ -1505,14 +1523,15 @@ categories.test = { allowed = ["tests/**"], preferred = "tests" }'
       function language(english) {
         en = english;
         document.documentElement.lang = en ? "en" : "zh-CN";
-        document.title = en ? englishTitle : "Layer Guard · 在 AI 写入前检查文件位置";
+        document.title = en ? englishTitle : "Layer Guard · 用 MCP 服务和写入前钩子检查 AI 编程助手的文件路径";
         description.content = en
           ? englishDescription
-          : "给编程助手设置文件归类规则。在创建文件前发现放错目录的测试、脚本和文档，获得具体的修改建议。";
+          : "如何避免 Claude Code 或 Codex CLI 把测试文件写进 src/？Layer Guard 的 MCP 服务按目录规则建议改用 tests/，写入前钩子可以拦下放错位置的文件。";
+        canonical.href = document.querySelector(`link[hreflang="${document.documentElement.lang}"]`).href;
         document.querySelector(".nav nav").setAttribute("aria-label", en ? "Navigation" : "导航");
         languages.setAttribute("aria-label", en ? "Language" : "语言");
-        for (const button of languages.children) {
-          button.setAttribute("aria-pressed", String(button.lang === document.documentElement.lang));
+        for (const link of languages.children) {
+          link.ariaCurrent = link.lang === document.documentElement.lang ? "page" : "false";
         }
         bilingual.forEach((text, el) => {
           el.textContent = en ? text : el.dataset.zh;
@@ -1524,18 +1543,21 @@ categories.test = { allowed = ["tests/**"], preferred = "tests" }'
       function readLanguage() {
         language(new URLSearchParams(location.search).get("lang") !== "zh-CN");
       }
-      for (const button of languages.children) {
-        button.onclick = () => {
-          if (button.lang === document.documentElement.lang) return;
-          language(button.lang === "en");
+      for (const link of languages.children) {
+        link.onclick = (event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          if (link.lang === document.documentElement.lang) return;
+          language(link.lang === "en");
           if (location.protocol !== "http:" && location.protocol !== "https:") return;
           const url = new URL(location.href);
           if (en) url.searchParams.delete("lang");
-          else url.searchParams.set("lang", button.lang);
+          else url.searchParams.set("lang", link.lang);
           history.replaceState(history.state, "", url);
         };
       }
       readLanguage();
+      document.head.append(canonical);
       window.addEventListener("popstate", readLanguage);
       const filmTabs = [...document.querySelectorAll(".films .tab")];
       function showFilm(selected) {
