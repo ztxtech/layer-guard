@@ -1,6 +1,6 @@
 <!doctype html>
 <html
-  lang="zh-CN"
+  lang="en"
   data-type="software"
   data-radius="sharp"
   data-ground="sage"
@@ -10,13 +10,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Layer Guard · 在 AI 写入前检查文件位置</title>
+    <title>Layer Guard · File placement for AI coding agents</title>
     <meta name="page-type" content="software" />
     <meta name="site-kind" content="software" />
     <meta name="theme-color" content="#0a0d14" />
     <meta
       name="description"
-      content="给编程助手设置文件归类规则。在创建文件前发现放错目录的测试、脚本和文档，获得具体的修改建议。"
+      content="Set folder rules for your coding agent. Layer Guard checks proposed file paths before a write and suggests a folder when a file is out of place."
     />
     <meta property="og:title" content="Layer Guard · Check the path before an AI agent writes a file" />
     <meta
@@ -148,7 +148,6 @@
         z-index: 4;
       }
       .nav .wrap,
-      .nav nav,
       .logo,
       .btn-row,
       .btn,
@@ -190,7 +189,12 @@
         font-size: 16px;
       }
       .nav nav {
+        display: flex;
+        flex: 1;
+        justify-content: flex-end;
+        align-items: center;
         gap: 28px;
+        white-space: nowrap;
       }
       .nav nav a,
       .nav button,
@@ -206,8 +210,24 @@
       .nav button:hover {
         color: var(--accent);
       }
-      .nav button {
-        padding-inline: 8px;
+      .languages {
+        display: flex;
+        flex: none;
+        padding: 3px;
+        border: 1px solid var(--line);
+        border-radius: var(--r-btn);
+        background: #ffffff08;
+      }
+      .languages button {
+        height: 32px;
+        padding: 0 12px;
+        line-height: 32px;
+        border-radius: inherit;
+        font-weight: 550;
+      }
+      .languages button[aria-pressed="true"] {
+        background: #b9e1ff;
+        color: var(--p-action-ink);
       }
       .nav nav a:last-child {
         color: #fff;
@@ -451,6 +471,49 @@
       }
       .light .tag {
         color: #344e65;
+      }
+      .news {
+        display: block;
+        min-height: auto;
+        padding-block: clamp(42px, 6vw, 88px);
+        border-top: 1px solid var(--line);
+      }
+      .news .wrap {
+        display: grid;
+        grid-template-columns: 1fr 3fr;
+        gap: 24px;
+      }
+      .news h2 {
+        margin: 0;
+      }
+      .news ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .news a {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: clamp(16px, 3vw, 44px);
+        padding-block: 23px;
+        border-bottom: 1px solid var(--line);
+        font-size: clamp(17px, 1.55vw, 22px);
+        line-height: 1.4;
+        letter-spacing: -0.018em;
+      }
+      .news li:first-child a {
+        border-top: 1px solid var(--line);
+      }
+      .news time {
+        color: var(--soft);
+        font: 13px var(--font-mono);
+        letter-spacing: 0.02em;
+      }
+      .news a:hover,
+      .news a:focus-visible,
+      .news .arrow {
+        color: #9dd8ff;
       }
       .app-frame,
       .console {
@@ -859,12 +922,30 @@
           font-size: clamp(43px, 7.4vw, 66px);
         }
       }
+      @media (max-width: 820px) {
+        .nav nav a[href="#problem"],
+        .nav nav a[href="#rules"],
+        .nav nav a[href="#harness"] {
+          display: none;
+        }
+        .news .wrap {
+          grid-template-columns: 1fr;
+        }
+        .news a {
+          display: block;
+          padding-block: 18px;
+        }
+        .news time {
+          display: block;
+          margin-bottom: 8px;
+        }
+        .news .arrow {
+          white-space: nowrap;
+        }
+      }
       @media (max-width: 720px) {
         .nav {
           height: 68px;
-        }
-        .nav nav a:not(:last-child) {
-          display: none;
         }
         .nav nav {
           gap: 10px;
@@ -882,6 +963,9 @@
         }
         .logo span {
           display: none;
+        }
+        .languages button {
+          padding-inline: 8px;
         }
         .hero .wrap {
           padding-top: clamp(85px, 12svh, 125px);
@@ -1002,6 +1086,14 @@
           margin-top: 26px;
         }
       }
+      @media (max-width: 440px) {
+        .nav nav a:last-child {
+          display: none;
+        }
+        .nav .wrap {
+          width: 93%;
+        }
+      }
       @media (max-height: 740px) {
         .hero .wrap {
           padding-top: 82px;
@@ -1036,15 +1128,20 @@
     </style>
   </head>
   <body>
-    <a class="skip" href="#main" data-en="Skip to content">跳到正文</a>
+    <a class="skip" href="#main" data-zh="跳到正文">Skip to content</a>
     <header class="nav nav-cards">
       <div class="wrap">
         <a href="#top" class="logo"><img src="ztxtech.png" width="1210" height="254" alt="ztxtech" /><span>Layer Guard</span></a>
-        <nav aria-label="导航">
-          <a href="#problem" data-en="Demo">演示</a><a href="#rules" data-en="Rules">规则</a
-          ><a href="#harness" data-en="Tools">接入</a
-          ><button id="locale" type="button" aria-label="Switch to English">EN</button
-          ><a href="https://github.com/ztxtech/layer-guard">GitHub ↗</a>
+        <nav aria-label="Navigation">
+          <a href="#news" data-zh="动态">News</a>
+          <a href="#problem" data-zh="演示">Demo</a>
+          <a href="#rules" data-zh="规则">Rules</a>
+          <a href="#harness" data-zh="接入">Tools</a>
+          <div class="languages" role="group" aria-label="Language">
+            <button type="button" lang="en" aria-pressed="true">English</button>
+            <button type="button" lang="zh-CN" aria-pressed="false">中文</button>
+          </div>
+          <a href="https://github.com/ztxtech/layer-guard">GitHub ↗</a>
         </nav>
       </div>
     </header>
@@ -1054,23 +1151,20 @@
           <div class="hero__c">
             <p class="tag">Layer Guard 0.3.0 &nbsp; / &nbsp; Python 3.13+</p>
             <h1 data-enter-whole>
-              <span data-en="The test passed.">测试通过了。</span><br /><span
-                style="color: inherit" data-en="Why is it in src/?">怎么写进了 src/？</span>
+              <span data-zh="测试通过了。">The test passed.</span><br /><span
+                style="color: inherit" data-zh="怎么写进了 src/？">Why is it in src/?</span>
             </h1>
             <p
               class="hero__lead"
-              data-en="Layer Guard checks where your coding agent wants to write. A rule can stop a test from landing in src/ and suggest tests/ instead."
-            >
-              让 AI 写测试时，Layer Guard 会在文件创建前检查路径。按这里的规则，它会拦下 src/，建议改用 tests/。
-            </p>
+              data-zh="让 AI 写测试时，Layer Guard 会在文件创建前检查路径。按这里的规则，它会拦下 src/，建议改用 tests/。">Layer Guard checks where your coding agent wants to write. A rule can stop a test from landing in src/ and suggest tests/ instead.</p>
             <div class="btn-row">
-              <a class="btn primary" href="#problem" data-en="Try a path ↓">试一次路径检查 ↓</a
-              ><a class="btn" href="#flow" data-en="Watch the films">观看两支短片</a>
+              <a class="btn primary" href="#problem" data-zh="试一次路径检查 ↓">Try a path ↓</a
+              ><a class="btn" href="#flow" data-zh="观看两支短片">Watch the films</a>
             </div>
           </div>
           <div class="hero__window">
             <div class="camera">
-              <img src="clean.webp" width="2400" height="1350" alt="左边文件混进 src/，右边测试、脚本和文档各自归位" fetchpriority="high" />
+              <img src="clean.webp" width="2400" height="1350" alt="Two projects. The left mixes tests, scripts and notes into src/. Layer Guard keeps them separate on the right." fetchpriority="high" />
               <img src="check.webp" width="2400" height="1350" alt="" fetchpriority="high" decoding="async" />
               <img src="deny.webp" width="2400" height="1350" alt="" decoding="async" />
               <img src="allow.webp" width="2400" height="1350" alt="" decoding="async" />
@@ -1078,7 +1172,7 @@
           </div>
           <div class="timeline" hidden>
             <code id="demo-filename">src/test_cart.py</code>
-            <input type="range" id="sequence" min="0" max="1000" step="1" value="0" aria-label="路径检查演示进度" />
+            <input type="range" id="sequence" min="0" max="1000" step="1" value="0" aria-label="Scrub through the path check" />
             <strong id="verdict">CHECK</strong>
           </div>
         </div>
@@ -1106,15 +1200,33 @@
           }, { once: true });
         }
       </script>
+      <section id="news" class="news" aria-labelledby="news-heading">
+        <div class="wrap">
+          <h2 id="news-heading" data-zh="项目动态">News</h2>
+          <ul>
+            <li>
+              <a href="https://github.com/magpie-community/plugins/pull/2451">
+                <time datetime="2026-12-13">2026.12.13</time>
+                <span data-zh="Magpie 社区插件目录收录了 Layer Guard，归入工具类。">Magpie added Layer Guard to its community tools registry.</span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/TensorBlock/awesome-mcp-servers/pull/9344">
+                <time datetime="2026-12-13">2026.12.13</time>
+                <span data-zh="TensorBlock 的 MCP Index 收录了 Layer Guard。">TensorBlock listed Layer Guard in the MCP Index.</span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
       <section id="problem" class="light" data-moment="iris-opens">
         <div class="wrap">
-          <h2 data-en="Where should these files go?">这几个文件该放在哪？</h2>
+          <h2 data-zh="这几个文件该放在哪？">Where should these files go?</h2>
           <p
             class="intro"
-            data-en="Choose tests/ for the test. Then try the debug script and the notes from the films. This demo never reads or writes your files."
-          >
-            先把测试的目标目录改成 tests/，再试试片中的调试脚本和笔记。演示只在本页运行，不会读写你的文件。
-          </p>
+            data-zh="先把测试的目标目录改成 tests/，再试试片中的调试脚本和笔记。演示只在本页运行，不会读写你的文件。">Choose tests/ for the test. Then try the debug script and the notes from the films. This demo never reads or writes your files.</p>
           <div class="app-frame">
             <div class="tree mono">
               <p class="tag small">cart-service /</p>
@@ -1128,7 +1240,7 @@
             <div class="route">
               <div class="choice">
                 <label
-                  ><span data-en="Category">文件类别</span
+                  ><span data-zh="文件类别">Category</span
                   ><select id="type">
                     <option>test</option>
                     <option>script</option>
@@ -1136,7 +1248,7 @@
                     <option>source</option>
                   </select></label
                 ><label
-                  ><span id="folder-label" data-en="Folder">目标目录</span
+                  ><span id="folder-label" data-zh="目标目录">Folder</span
                   ><select id="folder">
                     <option>src/</option>
                     <option>tests/</option>
@@ -1148,49 +1260,41 @@
               </div>
               <div class="request mono" id="path">src/test_cart.py</div>
               <div class="status" role="status" aria-live="polite" aria-atomic="true">
-                <strong id="state">DENY</strong><span id="advice">建议改为 tests/test_cart.py</span>
+                <strong id="state">DENY</strong><span id="advice">Try tests/test_cart.py</span>
               </div>
               <div class="btn-row">
-                <button class="btn primary" type="button" id="correct">使用建议路径</button>
-                <a class="m-link" id="star" href="https://github.com/ztxtech/layer-guard" data-en="Star on GitHub ↗" hidden>在 GitHub 点个星 ↗</a>
+                <button class="btn primary" type="button" id="correct">Use suggested path</button>
+                <a class="m-link" id="star" href="https://github.com/ztxtech/layer-guard" data-zh="在 GitHub 点个星 ↗" hidden>Star on GitHub ↗</a>
               </div>
             </div>
           </div>
           <p class="note">
-            <span data-en="In a connected tool, a successful MCP request issues a 10-minute receipt. The pre-write hook checks the project, path and current rules again.">
-              实际接入后，MCP 为通过检查的新文件签发 10 分钟回执。写入前，Hook 会再次核对项目、路径和当前规则。
-            </span>
-            <a class="m-link" href="#install" data-en="Run the check in your terminal ↓">在终端试一次 ↓</a>
+            <span data-zh="实际接入后，MCP 为通过检查的新文件签发 10 分钟回执。写入前，Hook 会再次核对项目、路径和当前规则。">In a connected tool, a successful MCP request issues a 10-minute receipt. The pre-write hook checks the project, path and current rules again.</span>
+            <a class="m-link" href="#install" data-zh="在终端试一次 ↓">Run the check in your terminal ↓</a>
           </p>
         </div>
       </section>
       <section id="rules">
         <div class="wrap split">
           <div>
-            <h2 data-en="Put your folder rules in one file.">用一份文件约定目录</h2>
+            <h2 data-zh="用一份文件约定目录">Put your folder rules in one file.</h2>
             <p
               class="intro"
-              data-en="Save these example rules as your global rules.toml. If you already have one, merge the categories you need."
-            >
-              把示例保存为全局规则。已经配置过的项目，只合并需要的类别。
-            </p>
+              data-zh="把示例保存为全局规则。已经配置过的项目，只合并需要的类别。">Save these example rules as your global rules.toml. If you already have one, merge the categories you need.</p>
             <ul class="facts">
-              <li><b data-en="Global rules">全局规则</b><code>~/.agents/layer-guard/rules.toml</code></li>
+              <li><b data-zh="全局规则">Global rules</b><code>~/.agents/layer-guard/rules.toml</code></li>
               <li>
-                <b data-en="Optional project overrides">项目覆盖（可选）</b
+                <b data-zh="项目覆盖（可选）">Optional project overrides</b
                 ><code>.agents/layer-guard/rules.toml</code>
               </li>
               <li
-                data-en="A project can replace a category. It cannot remove a global block. Invalid rules stop the check."
-              >
-                项目可以整类替换同名规则。全局禁止项仍然有效。规则损坏时，检查会拒绝写入。
-              </li>
+                data-zh="项目可以整类替换同名规则。全局禁止项仍然有效。规则损坏时，检查会拒绝写入。">A project can replace a category. It cannot remove a global block. Invalid rules stop the check.</li>
             </ul>
           </div>
           <div class="console">
             <div class="head">
               <code>rules.toml</code
-              ><button class="copy" data-copy="rules-src" data-en="Copy rules">复制规则</button>
+              ><button class="copy" data-copy="rules-src" data-zh="复制规则">Copy rules</button>
             </div>
             <pre id="rules-src">version = 1
 <b>[defaults]</b>
@@ -1219,10 +1323,10 @@ preferred = <i>"tmp"</i></pre>
       </section>
       <section class="cinema" id="flow">
         <div class="wrap">
-          <h2 data-en="One test, two folders">同一个测试，两种目录</h2>
+          <h2 data-zh="同一个测试，两种目录">One test, two folders</h2>
           <div class="tabs films" role="tablist" aria-label="Layer Guard · 60s">
-            <button class="tab" id="studio-tab" type="button" role="tab" aria-selected="true" aria-controls="film-panel" data-film="studio" data-en="Demo · 60s">讲解版 · 60 秒</button>
-            <button class="tab" id="story-tab" type="button" role="tab" aria-selected="false" aria-controls="film-panel" data-film="story" tabindex="-1" data-en="Comic · 60s">漫画版 · 60 秒</button>
+            <button class="tab" id="studio-tab" type="button" role="tab" aria-selected="true" aria-controls="film-panel" data-film="studio" data-zh="讲解版 · 60 秒">Demo · 60s</button>
+            <button class="tab" id="story-tab" type="button" role="tab" aria-selected="false" aria-controls="film-panel" data-film="story" tabindex="-1" data-zh="漫画版 · 60 秒">Comic · 60s</button>
           </div>
           <div id="film-panel" role="tabpanel" aria-labelledby="studio-tab">
             <video id="studio" controls playsinline preload="none" poster="studio-cover.webp" aria-labelledby="studio-tab">
@@ -1238,68 +1342,50 @@ preferred = <i>"tmp"</i></pre>
               <a href="story.mp4">Layer Guard · Motion comic MP4</a>
             </video>
           </div>
-          <noscript><a href="story.mp4">漫画版 · Motion comic MP4</a></noscript>
-          <a href="#problem" id="try-files" class="m-link" data-en="Try the three file paths ↑">试试片中的三条路径 ↑</a>
+          <noscript><a href="story.mp4">Motion comic MP4</a></noscript>
+          <a href="#problem" id="try-files" class="m-link" data-zh="试试片中的三条路径 ↑">Try the three file paths ↑</a>
         </div>
       </section>
       <section id="harness" class="light">
         <div class="wrap">
-          <h2 data-en="Which tools check the path?">哪些工具能拦住写入？</h2>
+          <h2 data-zh="哪些工具能拦住写入？">Which tools check the path?</h2>
           <p
             class="intro"
-            data-en="MCP checks the path your agent proposes. To keep a file out of the wrong folder, the tool running the agent must also respect the pre-write hook’s decision."
-          >
-            接入时需要两部分。MCP 检查声明的路径，编程工具必须执行写入前 Hook 返回的拒绝决定。
-          </p>
+            data-zh="接入时需要两部分。MCP 检查声明的路径，编程工具必须执行写入前 Hook 返回的拒绝决定。">MCP checks the path your agent proposes. To keep a file out of the wrong folder, the tool running the agent must also respect the pre-write hook’s decision.</p>
           <div class="list">
             <article>
               <h3>Claude Code · Codex</h3>
               <p
-                data-en="Connect layer-guard-hook to PreToolUse and register layer-guard-mcp over stdio. Keep existing hooks and verify trust on the host."
-              >
-                在 PreToolUse 接入 layer-guard-hook，并以 stdio 注册 layer-guard-mcp。保留原有
-                Hook，核对宿主的信任设置。
-              </p>
+                data-zh="在 PreToolUse 接入 layer-guard-hook，并以 stdio 注册 layer-guard-mcp。保留原有 Hook，核对宿主的信任设置。">Connect layer-guard-hook to PreToolUse and register layer-guard-mcp over stdio. Keep existing hooks and verify trust on the host.</p>
             </article>
             <article>
               <h3>Magpie · Pi · DSH</h3>
               <p
-                data-en="Share the MCP server through Magpie Library. Each host also needs its own write hook. Test a denied write in a new session."
-              >
-                通过 Magpie Library 分发 MCP 服务。每个宿主还需要相应的写入前
-                Hook。请在新会话中验证无回执写入会被拒绝。
-              </p>
+                data-zh="通过 Magpie Library 分发 MCP 服务。每个宿主还需要相应的写入前 Hook。请在新会话中验证无回执写入会被拒绝。">Share the MCP server through Magpie Library. Each host also needs its own write hook. Test a denied write in a new session.</p>
             </article>
             <article>
-              <h3 data-en="Optional macOS sandbox">可选的 macOS 沙箱</h3>
+              <h3 data-zh="可选的 macOS 沙箱">Optional macOS sandbox</h3>
               <p
-                data-en="With Safehouse 0.14.0 and a configured Magpie installation, layer-guard run restricts shell writes in the launched process tree. Shell commands do not use category receipts."
-              >
-                配好 Safehouse 0.14.0 和 Magpie 后，通过 layer-guard run
-                启动的进程和子进程会受写入范围限制。Shell 写入不经过类别回执检查。
-              </p>
+                data-zh="配好 Safehouse 0.14.0 和 Magpie 后，通过 layer-guard run 启动的进程和子进程会受写入范围限制。Shell 写入不经过类别回执检查。">With Safehouse 0.14.0 and a configured Magpie installation, layer-guard run restricts shell writes in the launched process tree. Shell commands do not use category receipts.</p>
             </article>
           </div>
         </div>
       </section>
       <section class="install" id="install">
         <div class="wrap">
-          <h2 data-en="Try it in your terminal.">在终端试一次</h2>
+          <h2 data-zh="在终端试一次">Try it in your terminal.</h2>
           <p
             class="intro"
-            data-en="With uv and Git installed, paste the demo into Bash or Zsh on macOS or Linux. It checks both paths in a temporary folder without changing your rules."
-          >
-            准备好 uv 和 Git，把演示命令粘贴到 macOS 或 Linux 的 Bash 或 Zsh。两次检查都在临时目录里完成，不改已有规则。
-          </p>
+            data-zh="准备好 uv 和 Git，把演示命令粘贴到 macOS 或 Linux 的 Bash 或 Zsh。两次检查都在临时目录里完成，不改已有规则。">With uv and Git installed, paste the demo into Bash or Zsh on macOS or Linux. It checks both paths in a temporary folder without changing your rules.</p>
           <div class="console">
             <div class="head">
-              <code data-en="Expected result">预期结果</code
-              ><button class="copy" data-copy="trial-src" data-en="Copy demo">复制演示</button>
+              <code data-zh="预期结果">Expected result</code
+              ><button class="copy" data-copy="trial-src" data-zh="复制演示">Copy demo</button>
             </div>
             <pre><b class="rejected">DENY </b>   src/test_cart.py
 <i>ALLOW</i>   tests/test_cart.py</pre>
             <details>
-              <summary data-en="View Bash / Zsh commands">查看 Bash / Zsh 命令</summary>
+              <summary data-zh="查看 Bash / Zsh 命令">View Bash / Zsh commands</summary>
               <pre id="trial-src">(
   demo=$(mktemp -d) || exit 1
   trap 'rmdir -- "$demo"' EXIT
@@ -1319,14 +1405,12 @@ categories.test = { allowed = ["tests/**"], preferred = "tests" }'
             </details>
           </div>
           <details>
-            <summary data-en="Install Layer Guard and check your rules">安装 Layer Guard 并检查本机规则</summary>
-            <p class="intro" data-en="Save the sample rules first. In a project without overrides, these checks return 2 and then 0. Neither creates the target file or issues a receipt.">
-              先保存示例规则，再到没有项目覆盖规则的目录运行。两次检查依次返回 2 和 0，都不会创建目标文件或签发回执。
-            </p>
+            <summary data-zh="安装 Layer Guard 并检查本机规则">Install Layer Guard and check your rules</summary>
+            <p class="intro" data-zh="先保存示例规则，再到没有项目覆盖规则的目录运行。两次检查依次返回 2 和 0，都不会创建目标文件或签发回执。">Save the sample rules first. In a project without overrides, these checks return 2 and then 0. Neither creates the target file or issues a receipt.</p>
             <div class="console">
               <div class="head">
                 <code>Terminal</code
-                ><button class="copy" data-copy="install-src" data-en="Copy commands">复制命令</button>
+                ><button class="copy" data-copy="install-src" data-zh="复制命令">Copy commands</button>
               </div>
               <pre id="install-src">uv tool install --python 3.13 git+https://github.com/ztxtech/layer-guard &amp;&amp; (
   bin=$(uv tool dir --bin) || exit 1
@@ -1341,9 +1425,8 @@ categories.test = { allowed = ["tests/**"], preferred = "tests" }'
             <a
               class="btn primary"
               href="https://github.com/ztxtech/layer-guard/tree/main/skills/layer-guard"
-              data-en="Read the setup skill ↗"
-              >查看接入技能 ↗</a
-            ><a class="btn" href="#rules" data-en="View example rules">查看示例规则</a>
+              data-zh="查看接入技能 ↗">Read the setup skill ↗</a
+            ><a class="btn" href="#rules" data-zh="查看示例规则">View example rules</a>
           </div>
         </div>
       </section>
@@ -1352,8 +1435,8 @@ categories.test = { allowed = ["tests/**"], preferred = "tests" }'
       <div><a class="logo" href="#top"><img src="ztxtech.png" width="1210" height="254" alt="ztxtech" /></a><span>Layer Guard · MIT</span></div>
       <div>
         <a href="https://github.com/ztxtech/layer-guard">GitHub ↗</a
-        ><a href="taste-LICENSE.txt" data-en="Motion credits">动效许可</a
-        ><a href="#top" data-en="Back to top ↑">回到顶部 ↑</a>
+        ><a href="taste-LICENSE.txt" data-zh="动效许可">Motion credits</a
+        ><a href="#top" data-zh="回到顶部 ↑">Back to top ↑</a>
       </div>
     </footer>
     <script>
@@ -1364,12 +1447,16 @@ categories.test = { allowed = ["tests/**"], preferred = "tests" }'
         docs: ["docs/", "notes.md"],
         source: ["src/", "cart.py"],
       };
-      const bilingual = Array.from(document.querySelectorAll("[data-en]"), (el) => [el, el.textContent]);
+      const bilingual = new Map(Array.from(document.querySelectorAll("[data-zh]"), (el) => [el, el.textContent]));
+      const languages = document.querySelector(".languages");
+      const englishTitle = document.title;
       const description = document.querySelector('meta[name="description"]');
-      const chineseDescription = description.content;
+      const englishDescription = description.content;
+      const preview = document.querySelector(".hero__window img");
+      const englishAlt = preview.alt;
       const folders = document.querySelector(".folders");
       const folderButtons = [...folders.children];
-      let en = false;
+      let en = true;
       function displayPath() {
         const [folder, name] = files[id("type").value];
         const path = id("folder").value;
@@ -1418,27 +1505,38 @@ categories.test = { allowed = ["tests/**"], preferred = "tests" }'
       function language(english) {
         en = english;
         document.documentElement.lang = en ? "en" : "zh-CN";
-        document.title = en
-          ? "Layer Guard · File placement for AI coding agents"
-          : "Layer Guard · 在 AI 写入前检查文件位置";
+        document.title = en ? englishTitle : "Layer Guard · 在 AI 写入前检查文件位置";
         description.content = en
-          ? "Set folder rules for your coding agent. Layer Guard checks proposed file paths before a write and suggests a folder when a file is out of place."
-          : chineseDescription;
+          ? englishDescription
+          : "给编程助手设置文件归类规则。在创建文件前发现放错目录的测试、脚本和文档，获得具体的修改建议。";
         document.querySelector(".nav nav").setAttribute("aria-label", en ? "Navigation" : "导航");
-        id("locale").textContent = en ? "中文" : "EN";
-        id("locale").lang = en ? "zh-CN" : "en";
-        id("locale").setAttribute("aria-label", en ? "切换到中文" : "Switch to English");
-        bilingual.forEach(([el, zh]) => {
-          el.textContent = en ? el.dataset.en : zh;
+        languages.setAttribute("aria-label", en ? "Language" : "语言");
+        for (const button of languages.children) {
+          button.setAttribute("aria-pressed", String(button.lang === document.documentElement.lang));
+        }
+        bilingual.forEach((text, el) => {
+          el.textContent = en ? text : el.dataset.zh;
         });
-        document.querySelector(".hero__window img").alt = en
-          ? "Two projects. The left mixes tests, scripts and notes into src/. Layer Guard keeps them separate on the right."
-          : "左边把测试、脚本和笔记都写进了 src/，右边用 Layer Guard 将三类文件分开。";
+        preview.alt = en ? englishAlt : "左边把测试、脚本和笔记都写进了 src/，右边用 Layer Guard 将三类文件分开。";
         id("sequence").setAttribute("aria-label", en ? "Scrub through the path check" : "拖动查看路径检查过程");
         displayPath();
       }
-      id("locale").onclick = () => language(!en);
-      language(!navigator.language.toLowerCase().startsWith("zh"));
+      function readLanguage() {
+        language(new URLSearchParams(location.search).get("lang") !== "zh-CN");
+      }
+      for (const button of languages.children) {
+        button.onclick = () => {
+          if (button.lang === document.documentElement.lang) return;
+          language(button.lang === "en");
+          if (location.protocol !== "http:" && location.protocol !== "https:") return;
+          const url = new URL(location.href);
+          if (en) url.searchParams.delete("lang");
+          else url.searchParams.set("lang", button.lang);
+          history.replaceState(history.state, "", url);
+        };
+      }
+      readLanguage();
+      window.addEventListener("popstate", readLanguage);
       const filmTabs = [...document.querySelectorAll(".films .tab")];
       function showFilm(selected) {
         id("film-panel").setAttribute("aria-labelledby", selected.id);
@@ -1507,7 +1605,7 @@ categories.test = { allowed = ["tests/**"], preferred = "tests" }'
           }
           clearTimeout(button.timer);
           button.timer = setTimeout(() => {
-            button.textContent = en ? button.dataset.en : bilingual.find(([el]) => el === button)[1];
+            button.textContent = en ? bilingual.get(button) : button.dataset.zh;
           }, 2000);
         };
       }
