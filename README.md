@@ -256,6 +256,8 @@ gh skill install ztxtech/layer-guard layer-guard --pin 49a1ba3a4e690524302f077c5
 
 ## 🔌 接入 Harness
 
+使用 Magpie 时，可通过 `magpie plugin add npm:@ztxtech/magpie-layer-guard` 安装两个 MCP 工具。按[插件接入说明](src/magpie/README.md)配置全局规则，并为需要拦截写入的客户端导入随包提供的 Hook。
+
 以原生 `Write` 为例，宿主在写入前把事件送到 Hook 的标准输入。`cwd` 要用项目的绝对路径。
 
 ```json
