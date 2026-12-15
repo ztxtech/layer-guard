@@ -32,6 +32,7 @@ Layer Guard 在编程助手创建文件前检查路径。按示例规则接入�
 
 - `2026-12-13`　[Magpie 社区插件目录](https://github.com/magpie-community/plugins/pull/2451)收录了 Layer Guard，归入工具类。
 - `2026-12-13`　[TensorBlock MCP Index](https://github.com/TensorBlock/awesome-mcp-servers/pull/9344) 收录了 Layer Guard。
+- `2026-12-13`　[Agentic Awesome Skills](https://aaskills.tech/skill/layer-guard) 将 Layer Guard 加入了技能目录。
 
 ## 为什么
 

@@ -32,6 +32,7 @@ Layer Guard checks paths before a coding agent creates a file. With the sample r
 
 - `2026-12-13`　[Magpie](https://github.com/magpie-community/plugins/pull/2451) added Layer Guard to its community tools registry.
 - `2026-12-13`　[TensorBlock](https://github.com/TensorBlock/awesome-mcp-servers/pull/9344) listed Layer Guard in the MCP Index.
+- `2026-12-13`　[Agentic Awesome Skills](https://aaskills.tech/skill/layer-guard) added Layer Guard to its skill catalog.
 
 ## How it works
 
