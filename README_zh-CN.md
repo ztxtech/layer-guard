@@ -17,6 +17,7 @@ Layer Guard 在编程助手创建文件前检查路径。按示例规则接入�
 
 <p>
   <a href="https://github.com/ztxtech/layer-guard/actions/workflows/ci.yml"><img src="https://github.com/ztxtech/layer-guard/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" /></a>
+  <a href="https://glama.ai/mcp/servers/ztxtech/layer-guard"><img src="https://glama.ai/mcp/servers/ztxtech/layer-guard/badges/score.svg" alt="Layer Guard MCP 服务器在 Glama 的评分" /></a>
   <a href="https://www.tensorblock.co/mcp/servers/github-ztxtech-layer-guard-c391fc17"><img src="https://mcp-index.tensorblock.co/v1/servers/github-ztxtech-layer-guard-c391fc17/badge.svg" alt="已收录至 TensorBlock MCP Index" /></a>
   <img src="https://img.shields.io/badge/version-0.3.0-3DDC97?style=flat-square" alt="version 0.3.0" />
   <img src="https://img.shields.io/badge/Python-3.13%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.13+" />
