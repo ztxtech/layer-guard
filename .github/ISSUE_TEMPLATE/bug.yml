@@ -12,8 +12,8 @@ body:
     id: version
     attributes:
       label: Layer Guard version
-      description: Output of `layer-guard --version` or the installed package version.
-      placeholder: "0.3.0"
+      description: Published release version (for example 0.3.0) or the full commit SHA you tested.
+      placeholder: "0.3.0 or full commit SHA"
     validations:
       required: true
   - type: input
