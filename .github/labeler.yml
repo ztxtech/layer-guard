@@ -1,0 +1,46 @@
+docs:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "docs/**"
+          - "*.md"
+          - "**/README*.md"
+          - ".github/*.md"
+          - ".github/ISSUE_TEMPLATE/**"
+
+tests:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "tests/**"
+
+ci:
+  - changed-files:
+      - any-glob-to-any-file:
+          - ".github/workflows/**"
+          - ".github/dependabot.yml"
+          - ".github/labeler.yml"
+          - ".github/release.yml"
+          - ".github/CODEOWNERS"
+
+dependencies:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "pyproject.toml"
+          - "src/magpie/package.json"
+
+source:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "src/layer_guard/**"
+
+magpie:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "src/magpie/**"
+          - "scripts/pack-magpie.mjs"
+          - "tests/magpie.test.mjs"
+
+skills:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "skills/**"
+          - ".github/plugins/**"

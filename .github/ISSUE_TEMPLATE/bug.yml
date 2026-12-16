@@ -1,0 +1,60 @@
+name: Bug report
+description: Report reproducible incorrect behavior in Layer Guard.
+title: "[Bug]: "
+labels:
+  - "bug"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Remove secrets, tokens, and private paths from logs and configuration before posting.
+  - type: input
+    id: version
+    attributes:
+      label: Layer Guard version
+      description: Output of `layer-guard --version` or the installed package version.
+      placeholder: "0.3.0"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, Python version, and agent host.
+      placeholder: "macOS 15, Python 3.13, Codex"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the rules file, command, and path that trigger the problem.
+      placeholder: |
+        1. Configure the rules file with ...
+        2. Run ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should have happened?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include the output and exit code. Redact secrets and private paths.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and discussions for this problem.
+          required: true
+        - label: This report does not contain a security vulnerability.
+          required: true
