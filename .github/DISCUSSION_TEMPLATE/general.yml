@@ -1,0 +1,52 @@
+title: "[General]: "
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which part of Layer Guard is this discussion about?
+      options:
+        - CLI
+        - MCP server
+        - Pre-write hook
+        - macOS sandbox or gateway
+        - Packaged Magpie tools
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: topic
+    attributes:
+      label: Topic
+      description: What would you like to discuss?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Provide the background needed to understand your perspective or question.
+    validations:
+      required: true
+  - type: textarea
+    id: feedback
+    attributes:
+      label: Feedback requested
+      description: What kind of input, experience, or decision are you looking for?
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Link to related issues, discussions, documentation, or examples.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before posting
+      options:
+        - label: I searched existing issues and discussions for related topics.
+          required: true
+        - label: I confirm this post and any examples contain no credentials, tokens, or private data.
+          required: true
