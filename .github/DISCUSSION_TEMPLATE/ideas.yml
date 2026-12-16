@@ -1,0 +1,55 @@
+title: "[Idea]: "
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which part of Layer Guard would this idea affect?
+      options:
+        - CLI
+        - MCP server
+        - Pre-write hook
+        - macOS sandbox or gateway
+        - Packaged Magpie tools
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: opportunity
+    attributes:
+      label: Problem or opportunity
+      description: What workflow is hard or missing today, and why does it matter?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired user outcome
+      description: What should a user be able to do after this change?
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Example workflow
+      description: Show how the idea could work in practice, with commands or configuration if useful.
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: Alternatives and tradeoffs
+      description: Describe other approaches, workarounds, or tradeoffs you considered.
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Link to related issues, discussions, documentation, or prior art.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before posting
+      options:
+        - label: I searched existing issues and discussions for similar ideas.
+          required: true
+        - label: I confirm this post and any examples contain no credentials, tokens, or private data.
+          required: true

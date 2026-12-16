@@ -1,0 +1,60 @@
+title: "[Announcement]: "
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which part of Layer Guard does this announcement affect?
+      options:
+        - CLI
+        - MCP server
+        - Pre-write hook
+        - macOS sandbox or gateway
+        - Packaged Magpie tools
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What is changing or being announced?
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact and required action
+      description: Explain who is affected and what users need to do, or state that no action is required.
+    validations:
+      required: true
+  - type: input
+    id: status
+    attributes:
+      label: Status
+      description: Current state of the change or release.
+      placeholder: "Planned, in progress, released, or deprecated"
+    validations:
+      required: true
+  - type: textarea
+    id: next-steps
+    attributes:
+      label: Next steps
+      description: Describe what happens next and include relevant dates or milestones.
+    validations:
+      required: true
+  - type: textarea
+    id: links
+    attributes:
+      label: Links
+      description: Link to releases, pull requests, documentation, or other relevant material.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before posting
+      options:
+        - label: I searched existing discussions for related announcements.
+          required: true
+        - label: I confirm this post and any links contain no credentials, tokens, or private data.
+          required: true
