@@ -40,10 +40,10 @@ the most specific path below and report which files were edited.
 ## Step 1: Install
 
 ```bash
-pipx install "git+https://github.com/ztxtech/layer-guard"
+pipx install "git+https://github.com/ztxtech/layer-guard@3bc612ebea270f3ec90773bcdf7ea153858d6765"
 ```
 
-If pipx is unavailable, use `uv tool install "git+https://github.com/ztxtech/layer-guard"`,
+If pipx is unavailable, use `uv tool install "git+https://github.com/ztxtech/layer-guard@3bc612ebea270f3ec90773bcdf7ea153858d6765"`,
 or clone the repository and run `python -m pip install -e .`.
 
 Check each entry point and the CLI before testing a policy.
