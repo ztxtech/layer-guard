@@ -1,0 +1,67 @@
+title: "[Q&A]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ask for help with setup, configuration, or expected behavior. For reproducible defects, open a [bug report](https://github.com/ztxtech/layer-guard/issues/new?template=bug.yml). For security vulnerabilities, use [private vulnerability reporting](https://github.com/ztxtech/layer-guard/security/advisories/new) instead of posting public details.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which part of Layer Guard is your question about?
+      options:
+        - CLI
+        - MCP server
+        - Pre-write hook
+        - macOS sandbox or gateway
+        - Packaged Magpie tools
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What are you trying to accomplish?
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Exact behavior or error
+      description: Describe what happened and include the complete error message if one appeared.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Minimal example or command
+      description: Provide the smallest command, configuration, or code sample that shows the situation.
+      placeholder: |
+        Command:
+        ...
+        Configuration:
+        ...
+  - type: textarea
+    id: tried
+    attributes:
+      label: What you tried
+      description: Share troubleshooting steps already attempted and their outcomes.
+  - type: input
+    id: environment
+    attributes:
+      label: Version and environment
+      description: Layer Guard version or commit, operating system, Python version, Node.js version, and client when relevant.
+      placeholder: "Layer Guard 0.3.0, macOS 15, Python 3.13, Node.js 20"
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before posting
+      options:
+        - label: I searched existing issues and discussions for similar questions.
+          required: true
+        - label: I confirm this post and any examples contain no credentials, tokens, or private data.
+          required: true
