@@ -1,0 +1,33 @@
+{
+  "name": "@ztxtech/magpie-layer-guard",
+  "version": "0.1.0",
+  "description": "Check file placement through Magpie MCP and enforce it with a local pre-write hook. Requires Python 3.13+.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ztxtech/layer-guard.git",
+    "directory": "src/magpie"
+  },
+  "keywords": [
+    "magpie",
+    "magpie-plugin",
+    "magpie-tools",
+    "mcp",
+    "layer-guard"
+  ],
+  "main": "./src/magpie/index.mjs",
+  "bin": {
+    "magpie-layer-guard-hook": "./src/magpie/hook.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "private": true,
+  "magpie": {
+    "name": "Layer Guard",
+    "summary": {
+      "en": "Check where a new file belongs using local project rules. Two MCP tools suggest paths and issue ten-minute receipts. Import the bundled hook to enforce checks on native writes. Requires Python 3.13+ and Node.js 20+.",
+      "zh": "按本地项目规则检查新文件的位置。两个 MCP 工具可建议目录、签发 10 分钟回执。导入随包提供的 Hook 后，客户端会在原生写入前检查回执。需要 Python 3.13+ 和 Node.js 20+。"
+    }
+  }
+}
