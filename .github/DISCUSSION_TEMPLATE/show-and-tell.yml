@@ -1,0 +1,64 @@
+title: "[Show and tell]: "
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which part of Layer Guard does this work involve?
+      options:
+        - CLI
+        - MCP server
+        - Pre-write hook
+        - macOS sandbox or gateway
+        - Packaged Magpie tools
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: built
+    attributes:
+      label: What you built
+      description: Describe the workflow, integration, rule, or tool you created.
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: Method and assumptions
+      description: Explain how it works and any assumptions that affect its use.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Representative result and takeaway
+      description: Share a concrete result, what worked well, and what others can learn from it.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: List the steps needed to try the example.
+  - type: input
+    id: public-link
+    attributes:
+      label: Public link
+      description: Link to a public repository, gist, article, or demonstration.
+      placeholder: "https://..."
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Layer Guard version or commit, operating system, Python version, Node.js version, and client when relevant.
+      placeholder: "Layer Guard 0.3.0, macOS 15, Python 3.13, Node.js 20"
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before posting
+      options:
+        - label: I searched existing discussions for similar projects or examples.
+          required: true
+        - label: I confirm this post and any linked examples contain no credentials, tokens, or private data.
+          required: true
